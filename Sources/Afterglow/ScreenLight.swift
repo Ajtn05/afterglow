@@ -154,9 +154,15 @@ struct ScreenLight: View {
             }
 
             Menu {
-                Picker("Lighting mode", selection: $mode) {
-                    ForEach(LightMode.allCases) { item in
-                        Text(item.title).tag(item)
+                ForEach(LightMode.allCases) { item in
+                    Button {
+                        mode = item
+                    } label: {
+                        if mode == item {
+                            Label(item.title, systemImage: "checkmark")
+                        } else {
+                            Text(item.title)
+                        }
                     }
                 }
             } label: {
